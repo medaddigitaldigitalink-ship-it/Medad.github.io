@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>مداد ديجيتال | متجر الكتب والمجلات الرقمية</title>
+    <!-- Font Awesome 6 (Free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts: Cairo (Arabic friendly) -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background: #f8fafc;
+            color: #0f172a;
+            line-height: 1.5;
+        }
+
+        /* container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* header */
+        .header {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(2px);
+        }
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            padding: 16px 0;
+            gap: 15px;
+        }
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #2c3e66;
+            letter-spacing: -0.5px;
+        }
+        .logo span {
+            color: #3b82f6;
+        }
+        .search-bar {
+            flex: 1;
+            max-width: 400px;
+            position: relative;
+        }
+        .search-bar input {
+            width: 100%;
+            padding: 12px 20px;
+            border: 1px solid #e2e8f0;
+            border-radius: 60px;
+            font-size: 0.95rem;
+            background: #f1f5f9;
+            transition: all 0.2s;
+        }
+        .search-bar input:focus {
+            outline: none;
+            border-color: #3b82f6;
+            background: white;
+        }
+        .header-icons {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+        .icon-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            position: relative;
+            color: #1e293b;
+            transition: 0.2s;
+        }
+        .icon-btn:hover { color: #3b82f6; }
+        .badge {
+            position: absolute;
+            top: -8px;
+            right: -12px;
+            background: #ef4444;
+            color: white;
+            font-size: 0.7rem;
+            font-weight: bold;
+            border-radius: 30px;
+            padding: 2px 6px;
+            min-width: 20px;
+        }
+        /* categories nav */
+        .categories {
+            background: white;
+            border-top: 1px solid #eef2ff;
+            border-bottom: 1px solid #eef2ff;
+            padding: 8px 0;
+            overflow-x: auto;
+            white-space: nowrap;
+        }
+        .cat-list {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+        }
+        .cat-list li {
+            cursor: pointer;
+            font-weight: 600;
+            padding: 6px 0;
+            color: #334155;
+            transition: 0.2s;
+        }
+        .cat-list li.active, .cat-list li:hover {
+            color: #3b82f6;
+            border-bottom: 2px solid #3b82f6;
+        }
+        /* filters row */
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 25px 0 20px;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .filter-group {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .filter-btn {
+            background: #eef2ff;
+            border: none;
+            padding: 6px 18px;
+            border-radius: 30px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .filter-btn.active, .filter-btn:hover {
+            background: #3b82f6;
+            color: white;
+        }
+        /* products grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 28px;
+            margin: 30px 0 50px;
+        }
+        .product-card {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+            transition: all 0.25s ease;
+            border: 1px solid #eef2ff;
+            position: relative;
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -12px rgba(0,0,0,0.1);
+        }
+        .card-img {
+            background: linear-gradient(145deg, #e0e7ff, #cbd5e1);
+            height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.8rem;
+            color: #2c3e66;
+        }
+        .card-info {
+            padding: 18px;
+        }
+        .card-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+        .author {
+            color: #475569;
+            font-size: 0.85rem;
+            margin-bottom: 8px;
+        }
+        .rating {
+            color: #fbbf24;
+            font-size: 0.8rem;
+            margin: 6px 0;
+        }
+        .price {
+            font-weight: 800;
+            font-size: 1.3rem;
+            color: #0f172a;
+            margin: 8px 0;
+        }
+        .card-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 12px;
+        }
+        .btn-primary, .btn-outline {
+            flex: 1;
+            padding: 8px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            border: none;
+            font-size: 0.85rem;
+        }
+        .btn-primary {
+            background: #3b82f6;
+            color: white;
+        }
+        .btn-primary:hover { background: #2563eb; }
+        .btn-outline {
+            background: transparent;
+            border: 1px solid #cbd5e1;
+        }
+        .btn-outline:hover {
+            border-color: #3b82f6;
+            color: #3b82f6;
+        }
+        .wishlist-icon {
+            background: none;
+            border: none;
+            font-size: 1.3rem;
+            cursor: pointer;
+            color: #94a3b8;
+            transition: 0.2s;
+        }
+        .wishlist-icon.active {
+            color: #ef4444;
+        }
+        /* Sidebar cart & wishlist */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 380px;
+            background: white;
+            box-shadow: -5px 0 25px rgba(0,0,0,0.15);
+            z-index: 1100;
+            transform: translateX(-100%);
+            transition: transform 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+        }
+        .sidebar.open {
+            transform: translateX(0);
+        }
+        .sidebar-header {
+            padding: 20px;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .sidebar-items {
+            flex: 1;
+            padding: 15px;
+        }
+        .cart-item, .wish-item {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 18px;
+            border-bottom: 1px solid #f1f5f9;
+            padding-bottom: 12px;
+        }
+        .overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.4);
+            z-index: 1050;
+            display: none;
+        }
+        /* modal for product preview */
+        .modal {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            width: 90%;
+            max-width: 750px;
+            max-height: 85vh;
+            overflow-y: auto;
+            border-radius: 32px;
+            z-index: 1200;
+            padding: 25px;
+            display: none;
+            box-shadow: 0 20px 35px rgba(0,0,0,0.2);
+        }
+        .modal.active {
+            display: block;
+        }
+        .close-modal {
+            float: left;
+            font-size: 1.8rem;
+            cursor: pointer;
+        }
+        /* utilities */
+        .flex-between {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .my-library-area {
+            background: #f1f5f9;
+            margin-top: 40px;
+            padding: 20px;
+            border-radius: 28px;
+        }
+        .book-preview {
+            background: #fef9e3;
+            padding: 15px;
+            border-radius: 20px;
+            margin: 15px 0;
+        }
+        button:disabled { opacity: 0.5; cursor: not-allowed; }
+        @media (max-width: 700px) {
+            .sidebar { width: 100%; }
+            .header-content { flex-direction: column; align-items: stretch; }
+            .search-bar { max-width: 100%; }
+        }
+        .toast-msg {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #1f2937;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 40px;
+            z-index: 1300;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <div class="container header-content">
+        <div class="logo">
+            <h1>مداد <span>ديجيتال</span></h1>
+        </div>
+        <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="🔍 ابحث عن كتاب، مؤلف، أو تصنيف...">
+        </div>
+        <div class="header-icons">
+            <button class="icon-btn" id="wishlistSidebarBtn"><i class="far fa-heart"></i><span id="wishCount" class="badge">0</span></button>
+            <button class="icon-btn" id="cartSidebarBtn"><i class="fas fa-shopping-cart"></i><span id="cartCount" class="badge">0</span></button>
+            <button class="icon-btn" id="libraryBtn"><i class="fas fa-book-open"></i></button>
+        </div>
+    </div>
+</div>
+
+<div class="categories">
+    <div class="container cat-list" id="categoryList">
+        <li data-cat="all" class="active">الكل</li>
+        <li data-cat="كتب">📚 كتب</li>
+        <li data-cat="روايات">📖 روايات</li>
+        <li data-cat="مجلات">📰 مجلات</li>
+        <li data-cat="تنمية">🌱 تنمية بشرية</li>
+    </div>
+</div>
+
+<div class="container">
+    <div class="filters">
+        <div class="filter-group" id="priceFilterGroup">
+            <button data-price="all" class="filter-btn active">الكل</button>
+            <button data-price="under10">أقل من 10$</button>
+            <button data-price="10-20">10$ - 20$</button>
+            <button data-price="above20">أكثر من 20$</button>
+        </div>
+        <div class="sort-by">
+            <select id="sortSelect" style="padding: 8px 12px; border-radius: 30px; border:1px solid #cbd5e1;">
+                <option value="default">ترتيب</option>
+                <option value="price_asc">السعر: من الأقل</option>
+                <option value="price_desc">السعر: من الأعلى</option>
+                <option value="rating">الأعلى تقييماً</option>
+            </select>
+        </div>
+    </div>
+    <div id="productsContainer" class="products-grid"></div>
+
+    <!-- My Library Section -->
+    <div id="myLibrarySection" class="my-library-area" style="display: none;">
+        <h3><i class="fas fa-download"></i> مكتبتي الرقمية <span style="font-size:14px;">(تحميل فوري)</span></h3>
+        <div id="libraryList"></div>
+        <p class="small-note" style="color:#4b5563; margin-top:10px;">✅ روابط تحميل مؤقتة آمنة · متاحة لمدة 24 ساعة (محاكاة)</p>
+    </div>
+</div>
+
+<!-- Sidebar Cart -->
+<div id="cartSidebar" class="sidebar">
+    <div class="sidebar-header">
+        <h3><i class="fas fa-shopping-cart"></i> سلة الشراء</h3>
+        <button class="icon-btn" id="closeCartBtn">&times;</button>
+    </div>
+    <div class="sidebar-items" id="cartItemsList"></div>
+    <div style="padding: 15px; border-top:1px solid #e2e8f0;">
+        <div class="flex-between"><strong>الإجمالي:</strong> <span id="cartTotal">0 $</span></div>
+        <input type="text" id="couponInput" placeholder="كود الخصم (SAVE10)" style="width:100%; margin:12px 0; padding:8px; border-radius:30px; border:1px solid #ccc;">
+        <button id="applyCouponBtn" class="btn-primary" style="width:100%; margin-bottom:8px;">تطبيق الخصم</button>
+        <button id="guestCheckoutBtn" class="btn-primary" style="background:#10b981;">إتمام الشراء (ضيف)</button>
+        <p class="small-note" style="font-size:12px; margin-top:8px;">💳 دفع آمن • تحميل فوري بعد الدفع</p>
+    </div>
+</div>
+
+<!-- Sidebar Wishlist -->
+<div id="wishlistSidebar" class="sidebar">
+    <div class="sidebar-header">
+        <h3><i class="far fa-heart"></i> المفضلة</h3>
+        <button class="icon-btn" id="closeWishlistBtn">&times;</button>
+    </div>
+    <div class="sidebar-items" id="wishlistItemsList"></div>
+</div>
+
+<div class="overlay" id="overlay"></div>
+
+<!-- Product Detail Modal -->
+<div id="productModal" class="modal">
+    <span class="close-modal" id="modalClose">&times;</span>
+    <div id="modalContent"></div>
+</div>
+
+<script>
+    // ---------- Products Database ----------
+    const products = [
+        { id: 1, title: "فن اللامبالاة", author: "مارك مانسون", category: "كتب", price: 12.99, rating: 4.8, coverIcon: "fas fa-brain", previewText: "معاينة: مقدمة مذهلة عن كيفية التركيز على ما يهم حقًا...", summaryAI: "📌 ملخص ذكي: كتاب يغير طريقة تفكيرك تجاه السعادة.", pages: 220, language: "عربي" },
+        { id: 2, title: "الخيميائي", author: "باولو كويلو", category: "روايات", price: 9.99, rating: 4.9, coverIcon: "fas fa-feather-alt", previewText: "عينة: قصة سانتياغو الراعي ورحلته للكنز...", summaryAI: "✨ ملخص AI: أسطورة عن تحقيق الأحلام.", pages: 208, language: "عربي" },
+        { id: 3, title: "قوة التفكير الإيجابي", author: "نورمان فنسنت", category: "تنمية", price: 14.5, rating: 4.6, coverIcon: "fas fa-sun", previewText: "معاينة: استراتيجيات عملية لتغيير العقلية.", summaryAI: "💡 فكرة رئيسية: الإيمان يولد النجاح.", pages: 256, language: "عربي" },
+        { id: 4, title: "أتلانتس المفقود", author: "حسن الجندي", category: "روايات", price: 7.99, rating: 4.3, coverIcon: "fas fa-water", previewText: "مغامرة خيالية مثيرة.", summaryAI: "🌊 رواية خيال علمي ممتعة.", pages: 310, language: "عربي" },
+        { id: 5, title: "علم التسويق الرقمي", author: "أحمد سمير", category: "كتب", price: 19.99, rating: 4.7, coverIcon: "fas fa-chart-line", previewText: "دليل شامل للتسويق الإلكتروني", summaryAI: "📈 استراتيجيات حديثة لزيادة المبيعات.", pages: 340, language: "عربي" },
+        { id: 6, title: "مجلة التكنولوجيا", author: "فريق التحرير", category: "مجلات", price: 5.99, rating: 4.2, coverIcon: "fas fa-microchip", previewText: "أحدث الابتكارات", summaryAI: "🤖 عدد خاص بالذكاء الاصطناعي.", pages: 88, language: "عربي" },
+        { id: 7, title: "العادات الذرية", author: "جيمس كلير", category: "تنمية", price: 15.99, rating: 4.9, coverIcon: "fas fa-seedling", previewText: "تغييرات صغيرة نتائج هائلة", summaryAI: "⭐ تغيير العادات خطوة بخطوة.", pages: 320, language: "عربي" },
+        { id: 8, title: "أرض الألهة", author: "نجيب محفوظ", category: "روايات", price: 8.5, rating: 4.7, coverIcon: "fas fa-landmark", previewText: "رواية فلسفية عميقة", summaryAI: "🏛️ رحلة في أعماق النفس البشرية.", pages: 280, language: "عربي" }
+    ];
+
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+    let wishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
+    let purchasedBooks = JSON.parse(localStorage.getItem('purchasedBooks')) || [];
+    let currentCategory = "all";
+    let currentPriceFilter = "all";
+    let currentSearch = "";
+    let currentSort = "default";
+    let appliedCoupon = false;
+    let couponDiscount = 0;
+
+    // Helper functions
+    function saveCart() { localStorage.setItem('cart', JSON.stringify(cart)); updateCartBadge(); renderCartSidebar(); }
+    function saveWishlist() { localStorage.setItem('wishlist', JSON.stringify(wishlist)); updateWishBadge(); renderWishlistSidebar(); }
+    function savePurchased() { localStorage.setItem('purchasedBooks', JSON.stringify(purchasedBooks)); renderLibrary(); }
+
+    function updateCartBadge() { document.getElementById('cartCount').innerText = cart.reduce((s, i) => s + i.quantity, 0); }
+    function updateWishBadge() { document.getElementById('wishCount').innerText = wishlist.length; }
+
+    function filterAndSortProducts() {
+        let filtered = products.filter(p => {
+            if (currentCategory !== "all" && p.category !== currentCategory) return false;
+            if (currentSearch && !p.title.includes(currentSearch) && !p.author.includes(currentSearch)) return false;
+            if (currentPriceFilter === "under10" && p.price >= 10) return false;
+            if (currentPriceFilter === "10-20" && (p.price < 10 || p.price > 20)) return false;
+            if (currentPriceFilter === "above20" && p.price <= 20) return false;
+            return true;
+        });
+        if (currentSort === "price_asc") filtered.sort((a,b) => a.price - b.price);
+        else if (currentSort === "price_desc") filtered.sort((a,b) => b.price - a.price);
+        else if (currentSort === "rating") filtered.sort((a,b) => b.rating - a.rating);
+        return filtered;
+    }
+
+    function renderProducts() {
+        const container = document.getElementById('productsContainer');
+        const filtered = filterAndSortProducts();
+        container.innerHTML = filtered.map(p => `
+            <div class="product-card" data-id="${p.id}">
+                <div class="card-img"><i class="${p.coverIcon}" style="font-size:4rem;"></i></div>
+                <div class="card-info">
+                    <div class="card-title">${p.title}</div>
+                    <div class="author">${p.author}</div>
+                    <div class="rating">${'★'.repeat(Math.floor(p.rating))}${p.rating%1>=0.5?'½':''} (${p.rating})</div>
+                    <div class="price">${p.price} $</div>
+                    <div class="card-actions">
+                        <button class="btn-primary add-to-cart" data-id="${p.id}"><i class="fas fa-cart-plus"></i> شراء</button>
+                        <button class="btn-outline preview-product" data-id="${p.id}"><i class="fas fa-eye"></i> معاينة</button>
+                        <button class="wishlist-icon ${wishlist.includes(p.id) ? 'active' : ''}" data-id="${p.id}"><i class="fas fa-heart"></i></button>
+                    </div>
+                </div>
+            </div>
+        `).join('');
+        // Attach dynamic events
+        document.querySelectorAll('.add-to-cart').forEach(btn => btn.addEventListener('click', (e) => { e.stopPropagation(); addToCart(parseInt(btn.dataset.id)); }));
+        document.querySelectorAll('.preview-product').forEach(btn => btn.addEventListener('click', () => openProductModal(parseInt(btn.dataset.id))));
+        document.querySelectorAll('.wishlist-icon').forEach(btn => btn.addEventListener('click', (e) => { e.stopPropagation(); toggleWishlist(parseInt(btn.dataset.id)); }));
+    }
+
+    function addToCart(id, qty = 1) {
+        const existing = cart.find(i => i.id === id);
+        if(existing) existing.quantity += qty;
+        else cart.push({ id, quantity: qty });
+        saveCart();
+        showToast("✅ تمت إضافة الكتاب إلى السلة");
+    }
+    function toggleWishlist(id) {
+        if(wishlist.includes(id)) wishlist = wishlist.filter(i => i !== id);
+        else wishlist.push(id);
+        saveWishlist();
+        renderProducts();
+        showToast(wishlist.includes(id) ? "❤️ أضيف للمفضلة" : "♡ أزيل من المفضلة");
+    }
+    function renderCartSidebar() {
+        const container = document.getElementById('cartItemsList');
+        if(cart.length === 0) { container.innerHTML = '<div class="empty-cart">السلة فارغة 🛒</div>'; document.getElementById('cartTotal').innerText = '0 $'; return; }
+        let total = 0;
+        container.innerHTML = cart.map(item => {
+            const prod = products.find(p => p.id === item.id);
+            const subtotal = prod.price * item.quantity;
+            total += subtotal;
+            return `<div class="cart-item"><div><strong>${prod.title}</strong><br>${prod.price}$ × ${item.quantity}</div><div><button class="remove-cart-item" data-id="${item.id}"><i class="fas fa-trash-alt"></i></button> <button class="increase-qty" data-id="${item.id}">+</button> <button class="decrease-qty" data-id="${item.id}">-</button></div></div>`;
+        }).join('');
+        let finalTotal = total - couponDiscount;
+        if(finalTotal<0) finalTotal=0;
+        document.getElementById('cartTotal').innerText = finalTotal.toFixed(2) + " $";
+        document.querySelectorAll('.remove-cart-item').forEach(btn => btn.addEventListener('click', () => { cart = cart.filter(i => i.id !== parseInt(btn.dataset.id)); saveCart(); renderCartSidebar(); }));
+        document.querySelectorAll('.increase-qty').forEach(btn => btn.addEventListener('click', () => { let ci = cart.find(i=>i.id===parseInt(btn.dataset.id)); if(ci) ci.quantity++; saveCart(); renderCartSidebar(); }));
+        document.querySelectorAll('.decrease-qty').forEach(btn => btn.addEventListener('click', () => { let ci = cart.find(i=>i.id===parseInt(btn.dataset.id)); if(ci && ci.quantity>1) ci.quantity--; else if(ci && ci.quantity===1) cart = cart.filter(i=>i.id !== ci.id); saveCart(); renderCartSidebar(); }));
+    }
+    function renderWishlistSidebar() {
+        const container = document.getElementById('wishlistItemsList');
+        if(wishlist.length===0) { container.innerHTML = '<div>لا توجد عناصر مفضلة 💔</div>'; return; }
+        container.innerHTML = wishlist.map(id => {
+            const p = products.find(prod => prod.id === id);
+            return `<div class="wish-item"><div><strong>${p.title}</strong><br>${p.price}$</div><div><button class="add-to-cart-wish" data-id="${p.id}"><i class="fas fa-cart-plus"></i></button> <button class="remove-wish" data-id="${p.id}"><i class="fas fa-trash"></i></button></div></div>`;
+        }).join('');
+        document.querySelectorAll('.add-to-cart-wish').forEach(btn => btn.addEventListener('click', () => { addToCart(parseInt(btn.dataset.id)); renderWishlistSidebar(); }));
+        document.querySelectorAll('.remove-wish').forEach(btn => btn.addEventListener('click', () => { wishlist = wishlist.filter(i=>i!==parseInt(btn.dataset.id)); saveWishlist(); renderWishlistSidebar(); renderProducts(); }));
+    }
+    function openProductModal(id) {
+        const prod = products.find(p=>p.id===id);
+        const modal = document.getElementById('productModal');
+        const modalContent = document.getElementById('modalContent');
+        modalContent.innerHTML = `
+            <h2>${prod.title}</h2>
+            <p><strong>${prod.author}</strong> | ${prod.category} | ${prod.pages} صفحة | اللغة: ${prod.language}</p>
+            <div class="rating">${'★'.repeat(Math.floor(prod.rating))} (${prod.rating})</div>
+            <div class="price" style="font-size:1.8rem;">${prod.price} $</div>
+            <div class="book-preview"><i class="fas fa-book-open"></i> <strong>📖 معاينة الكتاب:</strong> ${prod.previewText}<br><button id="fullSampleBtn" class="btn-outline">عرض عينة مجانية (PDF تجريبي)</button></div>
+            <div><strong>🤖 ملخص بالذكاء الاصطناعي:</strong> ${prod.summaryAI}</div>
+            <div style="margin-top:15px;"><button id="buyNowModal" class="btn-primary" data-id="${prod.id}"><i class="fas fa-shopping-cart"></i> أضف إلى السلة</button>
+            <button id="previewReaderBtn" class="btn-outline"><i class="fas fa-glasses"></i> قارئ كتب أونلاين</button></div>
+            <div class="reviews" style="margin-top:20px;"><h4>⭐ التقييمات: 4.5/5</h4><p>مستخدم: كتاب رائع جداً!</p><p>مستخدم: أنصح بشرائه فوراً.</p></div>
+        `;
+        modal.classList.add('active');
+        document.getElementById('overlay').style.display = 'block';
+        document.getElementById('buyNowModal')?.addEventListener('click', () => { addToCart(prod.id); modal.classList.remove('active'); document.getElementById('overlay').style.display = 'none'; });
+        document.getElementById('fullSampleBtn')?.addEventListener('click', () => showToast("📄 تم تحميل نموذج مجاني (محاكاة) -> زيادة الثقة", 2000));
+        document.getElementById('previewReaderBtn')?.addEventListener('click', () => { showToast("📖 فتح قارئ الكتب الداخلي (معاينة تفاعلية)", 1500); alert("✨ [قارئ تجريبي] هذا عرض تفاعلي للنص:\n\n" + prod.previewText + "\n\n" + prod.summaryAI); });
+    }
+    function guestCheckout() {
+        if(cart.length===0){ showToast("السلة فارغة!"); return; }
+        const newPurchases = cart.map(item => {
+            const prod = products.find(p=>p.id === item.id);
+            return { id: prod.id, title: prod.title, author: prod.author, downloadLink: "#download-"+Date.now()+prod.id, date: new Date().toLocaleString() };
+        });
+        purchasedBooks.push(...newPurchases);
+        savePurchased();
+        cart = [];
+        saveCart();
+        renderCartSidebar();
+        showToast("🎉 تم الشراء بنجاح! يمكنك التحميل فوراً من مكتبتك");
+        document.getElementById('myLibrarySection').style.display = 'block';
+        renderLibrary();
+        closeAllSidebars();
+    }
+    function renderLibrary() {
+        const libDiv = document.getElementById('libraryList');
+        if(purchasedBooks.length===0) { libDiv.innerHTML = "<p>لم تشترِ أي كتاب بعد 📭</p>"; return; }
+        libDiv.innerHTML = purchasedBooks.map(book => `
+            <div class="cart-item" style="justify-content:space-between;"><div><strong>${book.title}</strong> - ${book.author}<br><small>تاريخ الشراء: ${book.date}</small></div><div><button class="download-book-btn" data-title="${book.title}"><i class="fas fa-download"></i> تحميل فوري</button><button class="online-reader-btn" data-title="${book.title}"><i class="fas fa-eye"></i> قراءة أونلاين</button></div></div>
+        `).join('');
+        document.querySelectorAll('.download-book-btn').forEach(btn => btn.addEventListener('click', () => showToast(`🔒 جاري تحميل "${btn.dataset.title}" (رابط مؤمن، صالح لمدة 24 ساعة)`, 2500)));
+        document.querySelectorAll('.online-reader-btn').forEach(btn => btn.addEventListener('click', () => alert(`📘 قارئ متقدم: يمكنك تصفح "${btn.dataset.title}" بالكامل في وضع القراءة السلس. (محاكاة)`)));
+    }
+    function showToast(msg, duration=2000) {
+        let toast = document.createElement('div'); toast.className = 'toast-msg'; toast.innerText = msg; document.body.appendChild(toast);
+        setTimeout(() => toast.remove(), duration);
+    }
+    function closeAllSidebars() { document.getElementById('cartSidebar').classList.remove('open'); document.getElementById('wishlistSidebar').classList.remove('open'); document.getElementById('overlay').style.display = 'none'; }
+    document.getElementById('overlay').addEventListener('click', closeAllSidebars);
+    document.getElementById('cartSidebarBtn').onclick = () => { renderCartSidebar(); document.getElementById('cartSidebar').classList.add('open'); document.getElementById('overlay').style.display = 'block'; };
+    document.getElementById('wishlistSidebarBtn').onclick = () => { renderWishlistSidebar(); document.getElementById('wishlistSidebar').classList.add('open'); document.getElementById('overlay').style.display = 'block'; };
+    document.getElementById('closeCartBtn').onclick = closeAllSidebars; document.getElementById('closeWishlistBtn').onclick = closeAllSidebars;
+    document.getElementById('modalClose').onclick = () => { document.getElementById('productModal').classList.remove('active'); document.getElementById('overlay').style.display = 'none'; };
+    document.getElementById('libraryBtn').onclick = () => { const libSec = document.getElementById('myLibrarySection'); libSec.style.display = libSec.style.display === 'none' ? 'block' : 'none'; renderLibrary(); };
+    document.getElementById('guestCheckoutBtn').onclick = guestCheckout;
+    document.getElementById('applyCouponBtn').onclick = () => { const code = document.getElementById('couponInput').value; if(code === "SAVE10" && !appliedCoupon) { couponDiscount = 5; appliedCoupon=true; showToast("🎫 خصم 5$ تم تطبيقه"); renderCartSidebar(); } else showToast("كود غير صالح أو مستخدم"); };
+    document.getElementById('searchInput').addEventListener('input', (e) => { currentSearch = e.target.value; renderProducts(); });
+    document.querySelectorAll('#categoryList li').forEach(li => li.addEventListener('click', () => { currentCategory = li.dataset.cat; document.querySelectorAll('#categoryList li').forEach(l=>l.classList.remove('active')); li.classList.add('active'); renderProducts(); }));
+    document.querySelectorAll('#priceFilterGroup .filter-btn').forEach(btn => btn.addEventListener('click', () => { currentPriceFilter = btn.dataset.price; document.querySelectorAll('#priceFilterGroup .filter-btn').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); renderProducts(); }));
+    document.getElementById('sortSelect').addEventListener('change', (e) => { currentSort = e.target.value; renderProducts(); });
+
+    function init() { renderProducts(); updateCartBadge(); updateWishBadge(); renderCartSidebar(); renderWishlistSidebar(); renderLibrary(); if(purchasedBooks.length) document.getElementById('myLibrarySection').style.display = 'block'; }
+    init();
+</script>
+</body>
+</html>
